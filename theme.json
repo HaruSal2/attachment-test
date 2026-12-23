@@ -1,0 +1,16 @@
+{
+  "fonts": {
+    "href": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap",
+    "display": "\"Gowun Batang\", \"Noto Serif KR\", serif",
+    "body": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif"
+  },
+  "light": {
+    "paper": "#fcfdfc", "band": "#dbe6e2", "tint": "#edf3f1", "ink": "#263533", "soft": "#566865", "line": "#cbd8d4", "edge": "#7d9691",
+    "anxiety": "#a56c34", "avoidance": "#2f6470", "btn": "#2d4a4a", "onbtn": "#ffffff", "you": "#4f7d85"
+  },
+  "dark": {
+    "paper": "#172120", "band": "#22322f", "tint": "#263532", "ink": "#e6ece9", "soft": "#a9bab6", "line": "#3a4c49", "edge": "#7f9691",
+    "anxiety": "#d6a26a", "avoidance": "#8fc0c8", "btn": "#dfe9e6", "onbtn": "#1b2827", "you": "#5f929b"
+  },
+  "fixed": { "note": "#f1dfc1", "deep": "#263533", "me": "#e6c18c", "mehole": "#4a3520", "youhole": "#ffffff" }
+}
