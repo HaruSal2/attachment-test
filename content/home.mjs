@@ -5,7 +5,7 @@ const faq = [
   ['할 때마다 결과가 달라요.', '점수가 두 유형의 경계에 있으면 그날 기분에 따라 이름이 바뀔 수 있어요. 유형 이름보다 불안 점수와 회피 점수가 어느 쪽에 있는지 봐 주세요. 최근에 다퉜거나 이별했다면 며칠 뒤에 다시 해 보는 것도 좋아요.'],
   ['불안형이나 회피형이면 문제가 있는 건가요?', '아니에요. 불안정 애착은 병이 아니라 가까운 사이에서 나를 지키려고 익힌 방식이에요. 강점도 있고, 살면서 바뀌기도 해요.'],
   ['성인 애착유형과 아이의 애착유형은 같은 건가요?', '뿌리는 같은 이론이지만 재는 방법이 달라요. 아이는 양육자와 떨어졌다 만날 때의 행동을 관찰하고, 이 검사 같은 성인용 설문은 지금 관계에서 느끼는 마음을 물어요. 성인 결과로 어린 시절을 거꾸로 단정할 수는 없어요.'],
-  ['제 답변이 저장되나요?', '답변은 어디로도 전송되지 않아요. 최근 결과만 지금 쓰는 브라우저에 남고, 결과 화면에서 지울 수 있어요.']
+  ['제 답변이 저장되나요?', '답변은 어디로도 전송되지 않아요. 최근 답과 결과만 다시 볼 수 있도록 지금 쓰는 브라우저에 남고, 결과 화면에서 지울 수 있어요.']
 ];
 export const home = ({ types, targets, facets, n, threadSvg }) => `
 <section class="hero" id="start"><div class="wrap">
@@ -17,18 +17,19 @@ export const home = ({ types, targets, facets, n, threadSvg }) => `
     </fieldset>
     <button class="go" id="go" type="button">테스트 시작하기</button>
     <button class="plain" id="resume" type="button" hidden></button>
+    <p id="past" hidden></p>
     <noscript><p>테스트를 하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
   </div>
   <div class="pic" id="heroThread">${threadSvg(2.1, 2.2, '실로 이어진 두 단추').replace('0 0 1000 380', '150 30 700 340')}</div>
 </div></section>
 
-<section class="quiz" id="quiz" hidden aria-live="polite"><div class="wrap narrow">
+<section class="quiz" id="quiz" hidden><div class="wrap narrow">
   <div class="bar"><button type="button" id="back" class="plain">이전 문항</button><span id="count"></span><button type="button" id="quit" class="plain">그만두기</button></div>
   <svg id="stitch" viewBox="0 0 ${n * 20} 16" preserveAspectRatio="none" aria-hidden="true"></svg>
   <p class="who" id="who"></p>
   <h2 id="q" tabindex="-1"></h2>
   <p id="scene"></p>
-  <div class="scale" id="scale" role="group" aria-labelledby="q"></div>
+  <div class="scale" id="scale" role="group" aria-labelledby="q" aria-describedby="scene"></div>
   <div class="ends"><span>전혀 아니다</span><span>보통</span><span>매우 그렇다</span></div>
   <p class="hint">정답은 없어요. 바라는 모습 말고 평소 모습으로 골라 주세요. <span class="keys">키보드 숫자 1~7로도 답할 수 있어요.</span></p>
 </div></section>

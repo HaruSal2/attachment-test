@@ -51,6 +51,7 @@ test('채점: 역방향 문항을 뒤집어 네 유형이 맞게 나온다', () 
 test('채점: 한 번호만 누르면 알린다', () => { for (let n = 1; n <= 7; n++) assert.ok(score(items, fill(() => n)).shaky, `${n}번`); });
 test('채점: 기준점 가까이는 경계로 알린다', () => {
   const r = score(items, to(MID, 2)); assert.equal(r.type, 'anxious'); assert.deepEqual(r.near, ['secure']); assert.ok(NEAR > 0);
+  assert.equal(score(items, to(MID, MID)).near.length, 3, '두 축이 모두 경계면 나머지 세 유형을 모두 알린다');
 });
 test('풀이: 단계가 맞게 나뉘고 갈래 점수가 축 점수와 맞는다', () => {
   assert.deepEqual([1, 2.99, 3, 4.99, 5, 7].map(levelOf), ['low', 'low', 'mid', 'mid', 'high', 'high']);

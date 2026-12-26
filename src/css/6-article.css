@@ -75,3 +75,4 @@ sup a{text-decoration:none;padding:0 .15em}
 .papers dt{font-size:inherit;color:var(--soft);font-weight:400}
 .papers article:target dt,.papers article:target .small{color:inherit}
 .text .flow,.text .plan{padding:0}
+.refs li:target a,.papers article:target a{color:inherit}

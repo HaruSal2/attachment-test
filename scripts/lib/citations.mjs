@@ -11,7 +11,7 @@ export function numberCitations(html, library, file) {
   const list = used.length ? `
 <section class="refs"><h2>참고한 연구</h2><ol>${used.map(id => {
     const r = library.items[id];
-    return `<li id="ref-${id}">${esc(r.cite)} ${r.url ? `<a href="${r.url}">원문 정보</a> ` : ''}<a href="evidence.html#${id}">쉬운 설명</a></li>`;
+    return `<li id="ref-${id}">${esc(r.cite)} ${r.url ? `<a href="${r.url}">${r.link || '원문 정보'}</a> ` : ''}<a href="evidence.html#${id}">쉬운 설명</a></li>`;
   }).join('')}</ol></section>` : '';
   return { body, list, used };
 }
@@ -21,4 +21,4 @@ export const evidencePage = ({ groups, items }) => Object.entries(groups).map(([
 <div class="papers">${Object.entries(items).filter(([, r]) => r.group === g).map(([id, r]) => `
   <article id="${id}"><h3>${esc(r.short)}</h3><p class="found">${r.found}</p>
     <dl><div><dt>쓴 곳</dt><dd>${r.used}</dd></div><div><dt>조심할 점</dt><dd>${r.limit}</dd></div></dl>
-    <p class="small">${esc(r.cite)}${r.url ? ` <a href="${r.url}">원문 정보</a>` : ''}</p></article>`).join('')}</div>`).join('');
+    <p class="small">${esc(r.cite)}${r.url ? ` <a href="${r.url}">${r.link || '원문 정보'}</a>` : ''}</p></article>`).join('')}</div>`).join('');

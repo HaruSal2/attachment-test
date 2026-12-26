@@ -1,6 +1,6 @@
 // 첫 화면의 시작점. 화면 전환만 맡고, 실제 일은 quiz.js와 result.js가 합니다.
 import { DATA, $, calm } from './data.js';
-import { progress } from './store.js';
+import { progress, results } from './store.js';
 import { setupQuiz } from './quiz.js';
 import { showResult } from './result.js';
 import { threadInner } from './thread.js';
@@ -15,8 +15,9 @@ function show(name) {
 
 const quiz = setupQuiz({
   onQuit: () => show('home'),
-  onDone(run) { showResult(run, start); show('result'); $('rt').focus({ preventScroll: true }); }
+  onDone: open
 });
+function open(run) { showResult(run, start); show('result'); $('rt').focus({ preventScroll: true }); }
 function start(who) { show('quiz'); quiz.start(who); }
 
 $('go').onclick = () => start(document.querySelector('[name=who]:checked').value);
@@ -26,6 +27,17 @@ if (saved) {
   $('resume').textContent = `${saved.index}문항까지 한 테스트 이어 하기`;
   $('resume').hidden = false;
   $('resume').onclick = () => { show('quiz'); quiz.resume(saved); };
+}
+
+const past = results.viewable();
+if (past.length) {
+  $('past').append('지난 결과 다시 보기: ');
+  for (const [who, r] of past) {
+    const b = Object.assign(document.createElement('button'), { type: 'button', className: 'plain', textContent: DATA.targets[who].name });
+    b.onclick = () => open({ who, answers: r.answers });
+    $('past').append(b, ' ');
+  }
+  $('past').hidden = false;
 }
 
 // 첫 그림: 엉킨 실이 한 번 풀린다

@@ -48,3 +48,13 @@ test('같은 도메인의 다른 사이트를 가리키거나 저장 공간을 �
   }
   assert.match(cfg.storagePrefix, /^attachment-test:/);
 });
+test('글자색과 바탕색의 대비가 4.5 이상이다', () => {
+  const t = JSON.parse(rd(join(root, 'theme.json')));
+  const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  for (const m of ['light', 'dark']) for (const bg of ['paper', 'band', 'tint']) for (const fg of ['ink', 'soft', 'avoidance', 'label']) {
+    if (fg === 'label' && bg === 'band') continue; // 이 조합은 쓰지 않는다
+    assert.ok(ratio(t[m][fg], t[m][bg]) >= 4.5, `${m}: ${fg} / ${bg} = ${ratio(t[m][fg], t[m][bg]).toFixed(2)}`);
+  }
+  assert.ok(ratio(t.fixed.deep, t.fixed.note) >= 4.5);
+});

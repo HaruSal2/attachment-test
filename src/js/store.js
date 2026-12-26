@@ -13,7 +13,9 @@ const inRange = n => typeof n === 'number' && n >= 1 && n <= 7;
 export const results = {
   /** { love: { a, v }, friend: … } 에서 올바른 값만 */
   all: () => Object.fromEntries(Object.entries(read('results', {})).filter(([who, r]) => DATA.targets[who] && inRange(r?.a) && inRange(r?.v))),
-  save(who, { a, v }) { write('results', { ...results.all(), [who]: { a, v } }); },
+  save(who, { a, v }, answers) { write('results', { ...results.all(), [who]: { a, v, answers } }); },
+  /** 지금 문항에 모두 답한 결과만. 문항이 바뀌면 다시 볼 수 없다 */
+  viewable: () => Object.entries(results.all()).filter(([, r]) => DATA.items.every(q => inRange(r.answers?.[q.id]))),
   clear: () => remove('results')
 };
 

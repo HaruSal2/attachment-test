@@ -63,7 +63,7 @@ const view = (who, r, t) => `
   </section>
   <section id="r2"><h2>여섯 갈래로 나눠 보면</h2><p class="intro">${shape(r)}</p>
     <div class="two up">${facetBlock(r, 'a', '불안의 세 갈래')}${facetBlock(r, 'v', '회피의 세 갈래')}</div></section>
-  <section id="r3"><h2>마음이 흘러가는 순서</h2><p class="intro">${t.name}에서 자주 보이는 흐름이에요. 모든 칸이 나와 같지 않아도 돼요. 가장 익숙한 칸 하나를 찾아보세요. 거기가 바꿔 보기 좋은 자리예요.</p>
+  <section id="r3"><h2>마음이 흘러가는 순서</h2><p class="intro">${t.name}에서 자주 보이는 흐름이에요. 연구에서 말하는 경향을 일상 장면으로 풀어 쓴 예시라, 모든 칸이 나와 같지 않아도 돼요. 가장 익숙한 칸 하나를 찾아보세요. 거기가 바꿔 보기 좋은 자리예요.</p>
     ${loop(t)}${eyes(t, cite)}</section>
   <section id="r4" class="two up"><div><h2>내가 가진 강점</h2><ul class="do">${t.strengths.map(x => `<li>${x}</li>`).join('')}</ul></div>
     <div><h2>다툴 때와 진정할 때</h2><p>${t.conflict}${cite(t.conflictRefs)}</p><p>${t.calms}${cite(t.calmsRefs)}</p></div></section>
@@ -91,7 +91,7 @@ async function share(r, t) {
 
 export function showResult({ who, answers }, onRestart) {
   const r = score(items, answers), t = types[r.type], say = text => { if (text) $('said').textContent = text; };
-  results.save(who, r);
+  results.save(who, r, answers);
   $('result').innerHTML = view(who, r, t);
   $('result').querySelectorAll('[data-w]').forEach(b => { b.onclick = () => onRestart(b.dataset.w); });
   $('share').onclick = async () => say(await share(r, t));

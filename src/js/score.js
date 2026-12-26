@@ -19,9 +19,8 @@ export function score(items, answers) {
   const { a, v } = groupMean(keyed, 'dim'), facets = groupMean(keyed, 'facet');
 
   // 경계: 한 축이라도 중간에 가까우면 그 너머의 유형도 함께 알려 준다
-  const near = [];
-  if (Math.abs(a - MID) < NEAR) near.push(typeOf(a >= MID ? 1 : 7, v));
-  if (Math.abs(v - MID) < NEAR) near.push(typeOf(a, v >= MID ? 1 : 7));
+  const across = n => Math.abs(n - MID) < NEAR ? [n, n >= MID ? 1 : 7] : [n], type = typeOf(a, v);
+  const near = [...new Set(across(a).flatMap(x => across(v).map(y => typeOf(x, y))))].filter(t => t !== type);
 
   // 성실도: 한 번호만 눌렀거나, 정방향과 역방향 문항의 답이 크게 어긋나면 알린다
   const gap = d => {
@@ -30,5 +29,5 @@ export function score(items, answers) {
   };
   const shaky = new Set(keyed.map(q => q.raw)).size === 1 || Math.max(gap('a'), gap('v')) >= 3;
 
-  return { a, v, type: typeOf(a, v), near, facets, shaky, top: keyed.filter(q => q.pt >= 5).sort((x, y) => y.pt - x.pt).slice(0, 4) };
+  return { a, v, type, near, facets, shaky, top: keyed.filter(q => q.pt >= 5).sort((x, y) => y.pt - x.pt).slice(0, 4) };
 }
