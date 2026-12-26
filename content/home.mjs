@@ -57,7 +57,7 @@ export const home = ({ types, targets, facets, n, threadSvg }) => `
 <section class="more"><div class="wrap two">
   <div><h2>더 읽어 보기</h2><ul class="links">
     <li><a href="couple.html"><b>불안형과 회피형의 연애</b>쫓고 물러서는 고리를 끊는 대화와 유형별 궁합 10가지</a></li>
-    <li><a href="change.html"><b>애착유형은 바뀔 수 있을까</b>안정형에 가까워지는 5가지 연습</a></li>
+    <li><a href="change.html"><b>애착유형은 바뀔 수 있을까</b>안정형에 가까워지는 6가지 연습</a></li>
     <li><a href="evidence.html"><b>이 사이트가 기댄 연구</b>논문마다 알아낸 것, 쓴 곳, 조심할 점</a></li>
     <li><a href="about.html"><b>검사 방법과 한계</b>문항과 채점 기준, 이 검사가 말해 줄 수 없는 것</a></li></ul></div>
   <div class="faq"><h2>자주 묻는 질문</h2>${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
