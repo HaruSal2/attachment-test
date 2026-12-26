@@ -1,0 +1,77 @@
+/* 읽을거리 */
+.try{padding-block:clamp(56px,8vw,104px)}
+.sl{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:14px;font-weight:500;min-height:48px}
+input[type=range]{width:100%;accent-color:var(--anxiety);height:32px}
+#rV{accent-color:var(--avoidance)}
+figure{margin:0}
+figcaption{text-align:center;font-size:1.1rem}
+figcaption b{font-family:var(--disp);font-size:1.3rem;font-weight:400;margin-right:.4em}
+.kinds{background:var(--band);padding-block:clamp(48px,7vw,88px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:28px;border-radius:26px;overflow:clip}
+.grid a{background:var(--paper);color:var(--ink);text-decoration:none;padding:18px 28px 28px}
+.grid h3{font-size:1.4rem;font-weight:400}
+.grid p{margin:.3em 0 .6em}
+.grid span{color:var(--avoidance);text-decoration:underline;text-underline-offset:.2em}
+.grid a:hover span{text-decoration-thickness:3px}
+.grid a:focus-visible{outline-offset:-5px}
+.more{padding-block:clamp(56px,8vw,96px)}
+.more .two{align-items:start}
+.links{list-style:none;padding:0;margin:16px 0 0}
+.links a{display:block;padding:16px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.links b{display:block;color:var(--avoidance);font-size:1.1rem;text-decoration:underline;text-underline-offset:.2em}
+details{border-top:1px solid var(--line)}
+.faq h2,.links{margin-bottom:16px}
+summary{cursor:pointer;padding:15px 0;font-weight:500}
+details p{margin:0 0 20px}
+.band{background:var(--band);padding-block:12px 40px}
+.crumb{display:flex;gap:10px;font-size:.95rem}
+.crumb a{color:var(--ink)}
+.headrow{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px 48px;align-items:center;margin-top:20px}
+.headrow h1{font-size:clamp(2rem,4.2vw,2.8rem)}
+.body{display:grid;grid-template-columns:230px minmax(0,42em);gap:64px;padding-block:52px 72px}
+.toc{position:sticky;top:28px;align-self:start;display:grid;gap:2px}
+.toc a{color:var(--soft);text-decoration:none;font-size:.98rem;line-height:1.5;padding:7px 0}
+.toc a:hover{color:var(--ink);text-decoration:underline}
+.text h2{margin:2.3em 0 .5em;font-size:1.45rem}
+.text h3{margin:1.7em 0 .3em}
+.text li{margin:.45em 0}
+.text ul,.text ol{padding-left:1.2em}
+.text .sum{font-size:1.08rem;margin-top:0}
+.text .sum+h2,.text>h2:first-child{margin-top:1.4em}
+.text>h2:first-child{margin-top:0}
+sup{line-height:0;font-size:.72em;margin-left:.15em}
+.swap{display:grid;gap:4px;margin:20px 0;border-radius:18px;overflow:clip}
+.swap p{margin:0;padding:16px 22px;background:var(--tint)}
+.swap p+p{background:var(--note);color:var(--deep)}
+.swap span{display:block;font-weight:500;font-size:.95rem}
+.next{display:grid;gap:10px;margin-top:2.6em;font-weight:500}
+.pairs div{padding:15px 0;border-top:1px solid var(--line)}
+dt{font-weight:500;font-size:1.08rem}
+dd{margin:0}
+.refs{margin-top:3.4em;font-size:.95rem;line-height:1.65;color:var(--soft)}
+.refs h2{font-size:1.2rem}
+#shared{background:var(--note);color:var(--deep)}
+#shared .wrap{padding-block:16px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+#shared a{color:var(--deep);font-weight:500}
+#shared p{margin:0}
+.cta{background:var(--band);padding-block:64px}
+.cta h2,.cta h1{margin-bottom:.3em}
+.cta .go{margin-top:14px}
+footer{padding-block:32px 48px;font-size:.95rem;color:var(--soft)}
+footer p{margin:.4em 0}
+footer p:last-child a{margin-right:20px}
+footer a{color:inherit}
+sup a{text-decoration:none;padding:0 .15em}
+.text .flow{grid-template-columns:1fr;gap:14px}
+.text .flow li{display:grid;grid-template-columns:9em 1fr;gap:12px;padding:13px 18px}
+.text .flow li:not(:last-child)::after{left:32px;top:100%;width:0;height:14px;border-top:0;border-left:3px dotted var(--anxiety)}
+.text .flow span{margin:0}
+.refs li:target,.papers article:target{background:var(--note);color:var(--deep);outline:10px solid var(--note);border-radius:4px}
+.papers article{padding:22px 0;border-top:1px solid var(--line)}
+.papers h3{margin:0}
+.papers .found{font-size:1.04rem}
+.papers dl{margin:0}
+.papers dl div{display:grid;grid-template-columns:6em 1fr;gap:12px;margin:.3em 0}
+.papers dt{font-size:inherit;color:var(--soft);font-weight:400}
+.papers article:target dt,.papers article:target .small{color:inherit}
+.text .flow,.text .plan{padding:0}

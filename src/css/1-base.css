@@ -1,0 +1,25 @@
+/* 색과 글꼴 값은 theme.json 에 있고, 빌드할 때 이 파일 맨 위에 변수로 들어갑니다. */
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16.5px/1.8 var(--body);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+.wrap{max-width:1160px;margin:auto;padding-inline:20px}
+.narrow{max-width:760px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.42;letter-spacing:-.025em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,4.6vw,3rem);line-height:1.28}
+h2{font-size:clamp(1.36rem,2.4vw,1.6rem);font-weight:700}
+h3{font-size:1.14rem;font-weight:700}
+p{margin:.7em 0;text-wrap:pretty}
+a{color:var(--avoidance);text-underline-offset:.2em}
+b,strong{font-weight:500}
+.lead{font-size:1.08rem;line-height:1.75}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--avoidance);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:var(--paper);padding:8px 14px;z-index:9}
+.go{display:inline-block;border:0;background:var(--btn);color:var(--onbtn);font-weight:500;font-size:1.02rem;padding:14px 30px;border-radius:99px;text-decoration:none;cursor:pointer}
+.go:hover{background:var(--avoidance);color:var(--onbtn)}
+.plain{background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
+.plain:disabled{visibility:hidden}

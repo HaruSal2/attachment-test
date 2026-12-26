@@ -1,0 +1,18 @@
+/* 첫 화면 */
+.hero{background:var(--band);padding-block:clamp(16px,4vw,56px) clamp(40px,7vw,96px);overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 40px;align-items:center}
+.hero .pic{margin-right:-6vw}
+.hero .lead{max-width:27em}
+fieldset{border:0;padding:0;margin:26px 0 24px;display:flex;flex-wrap:wrap;gap:8px}
+legend{padding:0 0 10px;font-weight:500}
+fieldset label{cursor:pointer;position:relative}
+fieldset input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+fieldset span{display:block;padding:9px 18px;border:1.5px solid var(--edge);border-radius:99px}
+fieldset input:checked+span{background:var(--btn);border-color:var(--btn);color:var(--onbtn);font-weight:500}
+fieldset input:focus-visible+span{outline:3px solid var(--avoidance);outline-offset:3px}
+.six{padding-bottom:clamp(56px,8vw,104px)}
+.six h3{margin-bottom:.4em}
+.six dl{margin:0}
+.six dl div{padding:12px 0 12px 16px;border-left:4px solid var(--anxiety);margin-bottom:10px}
+.six .v div{border-color:var(--avoidance)}
+.two.up{align-items:start}

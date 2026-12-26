@@ -3,24 +3,29 @@
 무료 [애착유형 테스트](https://harusal2.github.io/attachment-test/) 사이트입니다. 외부 패키지 없이 Node 22만 있으면 됩니다.
 
 ```
-npm run dev     고치면서 보기 (http://localhost:4173/attachment-test/)
+npm run dev     고치면서 보기 (http://localhost:4173)
 npm test        빌드하고 검사하기
 npm run images  공유 이미지 다시 만들기 (색이나 제목을 바꿨을 때)
 ```
 
 `main`에 올리면 검사를 거쳐 자동으로 배포됩니다. 검사가 실패하면 배포되지 않고 지금 사이트가 그대로 남습니다.
 
+전체 구조와 채점 이유는 [설계도](docs/DESIGN.md)에 그림으로 정리했습니다.
+
 ## 무엇을 고칠 때 어디를 여나
 
 | 고칠 것 | 파일 |
 | --- | --- |
-| 문항, 문항별 조언 | `content/questions.json` |
-| 유형 이름, 결과 글, 이번 주에 해 볼 것 | `content/types.json` |
+| 문항, 장면 설명, 문항별 조언 | `content/questions.json` |
+| 여섯 갈래의 이름과 풀이 | `content/facets.json` |
+| 두 점수의 풀이, 대상별 안내 | `content/levels.json` |
+| 유형별 흐름, 강점, 4주 연습, 건네는 말 | `content/types.json` |
+| 논문과 쉬운 설명 | `content/references.json` |
 | 떠올릴 대상(연인, 친구 등) | `content/targets.json` |
 | 첫 화면 글, 자주 묻는 질문 | `content/home.mjs` |
 | 글 페이지 | `content/pages/*.html` |
 | 색, 글꼴 | `theme.json` |
-| 크기, 간격, 배치 | `src/css/site.css` |
+| 크기, 간격, 배치 | `src/css/` (역할별로 나뉘어 있고 번호 순서대로 합쳐집니다) |
 | 유형 기준점, 경계 폭 | `src/js/score.js` |
 | 주소, 이름, 검색엔진 확인 코드 | `site.config.json` |
 
@@ -42,24 +47,12 @@ npm run images  공유 이미지 다시 만들기 (색이나 제목을 바꿨을
 }
 -->
 <h2>소제목</h2>
-<p>본문</p>
+<p>연구를 인용한 문장.[[fraley2015]]</p>
 ```
 
 - `order`는 메뉴 순서, `at`은 실 그림의 [불안, 회피] 값입니다. 메뉴에서 빼려면 `"menu": false`를 넣습니다.
+- `[[논문id]]`는 번호와 참고 목록으로 바뀝니다. 유형 글(`"type": "anxious"`)에서는 `{{eyes}}`, `{{loop}}`, `{{plan}}`, `{{letter}}`로 `types.json`의 내용을 넣을 수 있습니다.
 - 글을 실제로 고쳤을 때만 `updated`를 바꿉니다. 검색엔진에 보내는 수정일입니다.
-
-## 구조
-
-```
-content/   글과 문항. 코드를 몰라도 고칠 수 있는 곳
-src/js/    main(화면 전환) → quiz(문항) → result(결과) → card(이미지)
-           score(채점), thread(실 그림), store(저장), data(내용 읽기), shared(공유받은 결과)
-src/css/   모양
-public/    그대로 복사되는 이미지와 아이콘
-scripts/   build, dev, images
-tests/     배포 전 검사
-dist/      빌드 결과. 저장소에 올리지 않고 직접 고치지 않습니다
-```
 
 ## 지켜야 할 것
 

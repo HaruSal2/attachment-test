@@ -14,6 +14,7 @@ function draw() {
   $('count').textContent = `${run.index + 1} / ${items.length}`;
   $('who').textContent = DATA.targets[run.who].ask;
   $('q').textContent = q.text;
+  $('scene').textContent = q.scene;
   $('back').disabled = run.index === 0;
   $('stitch').innerHTML = items.map((_, i) => `<line class="${i < run.index ? 'on' : ''}" x1="${i * 20 + 4}" x2="${i * 20 + 14}" y1="8" y2="8"/>`).join('');
   press(run.answers[q.id]);

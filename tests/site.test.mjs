@@ -16,7 +16,9 @@ test('사이트 안의 링크와 파일이 모두 있다', () => {
     const h = raw.startsWith(cfg.siteUrl) ? raw.slice(cfg.siteUrl.length) || './' : raw;
     if (/^(https?:|tel:)/.test(h)) continue;
     if (h[0] === '#') { assert.ok(s.includes(`id="${h.slice(1)}"`), `${f}: ${h}`); continue; }
-    assert.ok(existsSync(join(dist, h === './' ? 'index.html' : h.split('#')[0])), `${f}: ${h}`);
+    const [file, id] = (h === './' ? 'index.html' : h).split('#');
+    assert.ok(existsSync(join(dist, file)), `${f}: ${h}`);
+    if (id) assert.ok(html[file].includes(`id="${id}"`), `${f}: ${h}`);
   }
 });
 test('페이지마다 제목, 설명, 대표 주소, h1이 하나씩 있고 겹치지 않는다', () => {
