@@ -23,3 +23,4 @@ button,input{font:inherit;color:inherit}
 .go:hover{background:var(--avoidance);color:var(--onbtn)}
 .plain{background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:.25em;cursor:pointer}
 .plain:disabled{visibility:hidden}
+a[href^="tel:"]{white-space:nowrap}

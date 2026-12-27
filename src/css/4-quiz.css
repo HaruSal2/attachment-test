@@ -12,10 +12,9 @@
 .scale button:nth-child(3),.scale button:nth-child(5){scale:.82}
 .scale button:nth-child(2),.scale button:nth-child(6){scale:.91}
 .scale button::before{content:"";width:38%;aspect-ratio:3;background:radial-gradient(circle closest-side,var(--ink) 92%,#0000) 0/33% 100% no-repeat,radial-gradient(circle closest-side,var(--ink) 92%,#0000) 100%/33% 100% no-repeat}
-@media(hover:hover){.scale button:hover{background:var(--note)}
-.scale button:hover::before{filter:none}}
-.scale button:hover,.scale [aria-pressed=true]{--ink:var(--mehole)}
-.scale [aria-pressed=true]{background:var(--me);border-color:var(--anxiety)}
+/* 올려 둔 버튼은 테두리만, 고른 버튼만 색을 채운다 */
+@media(hover:hover){.scale:not(.still) button:hover{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}}
+.scale [aria-pressed=true]{--ink:var(--mehole);background:var(--me);border-color:var(--anxiety)}
 .ends{display:flex;justify-content:space-between;margin-top:14px;font-weight:500}
 .hint{margin-top:44px;font-size:.95rem;color:var(--soft)}
 #scene{margin:0 0 6px;color:var(--soft);min-height:3.6em}

@@ -7,38 +7,60 @@ import { threadInner } from './thread.js';
 import { typeOf } from './score.js';
 
 // 화면마다 보이는 구역
-const VIEWS = { home: ['start', 'read'], quiz: ['quiz'], result: ['result', 'read'] };
+const VIEWS = { home: ['start', 'read'], quiz: ['quiz'], result: ['result'] };
 function show(name) {
   for (const id of ['start', 'quiz', 'result', 'read']) $(id).hidden = !VIEWS[name].includes(id);
   scrollTo(0, 0);
 }
 
+// 브라우저의 뒤로 가기와 새로고침이 통하도록 지금 화면을 방문 기록에 적어 둔다
+const push = state => history.pushState(state, ''), swap = state => history.replaceState(state, '');
+
 const quiz = setupQuiz({
-  onQuit: () => show('home'),
-  onDone: open
+  onQuit() { swap({ view: 'home' }); home(); },
+  onDone(run) { swap({ view: 'result', who: run.who }); open(run); }
 });
-function open(run) { showResult(run, start); show('result'); $('rt').focus({ preventScroll: true }); }
-function start(who) { show('quiz'); quiz.start(who); }
 
-$('go').onclick = () => start(document.querySelector('[name=who]:checked').value);
-
-const saved = progress.load();
-if (saved) {
-  $('resume').textContent = `${saved.index}문항까지 한 테스트 이어 하기`;
-  $('resume').hidden = false;
-  $('resume').onclick = () => { show('quiz'); quiz.resume(saved); };
+function open(run) {
+  show('result');
+  showResult(run, start);
+  $('rt').focus({ preventScroll: true });
 }
+function start(who) { push({ view: 'quiz' }); show('quiz'); quiz.start(who); }
+function resume(saved) { show('quiz'); quiz.resume(saved); }
 
-const past = results.viewable();
-if (past.length) {
-  $('past').append('지난 결과 다시 보기: ');
+/** 방문 기록에 적힌 화면을 다시 연다. 저장된 것이 없으면 첫 화면 */
+function restore(state) {
+  quiz.stop();
+  const saved = state?.view === 'quiz' && progress.load();
+  const past = state?.view === 'result' && results.viewable().find(([who]) => who === state.who);
+  if (saved) resume(saved);
+  else if (past) open({ who: past[0], answers: past[1].answers });
+  else home();
+}
+addEventListener('popstate', e => { if (e.state) restore(e.state); }); // state가 없으면 페이지 안의 # 이동
+
+/** 첫 화면. 이어 하기와 지난 결과는 열 때마다 새로 확인한다 */
+function home() {
+  const saved = progress.load(), past = results.viewable();
+  $('resume').hidden = !saved;
+  if (saved) {
+    $('resume').textContent = `${saved.index}문항까지 한 테스트 이어 하기`;
+    $('resume').onclick = () => { push({ view: 'quiz' }); resume(saved); };
+  }
+  $('past').hidden = !past.length;
+  $('past').textContent = '지난 결과 다시 보기: ';
   for (const [who, r] of past) {
     const b = Object.assign(document.createElement('button'), { type: 'button', className: 'plain', textContent: DATA.targets[who].name });
-    b.onclick = () => open({ who, answers: r.answers });
+    b.onclick = () => { push({ view: 'result', who }); open({ who, answers: r.answers }); };
     $('past').append(b, ' ');
   }
-  $('past').hidden = false;
+  show('home');
 }
+
+$('go').onclick = () => start(document.querySelector('[name=who]:checked').value);
+if (history.state?.view && history.state.view !== 'home') restore(history.state);
+else { swap({ view: 'home' }); home(); }
 
 // 첫 그림: 엉킨 실이 한 번 풀린다
 if (!calm) {
