@@ -7,7 +7,7 @@ import { loadContent } from './lib/content.mjs';
 import { numberCitations, evidencePage } from './lib/citations.mjs';
 import { createLayout } from './lib/layout.mjs';
 import { threadSvg } from '../src/js/thread.js';
-import { eyes, loop, plan, letter } from '../src/js/parts.js';
+import { paras, eyes, loop, plan, letter } from '../src/js/parts.js';
 import { home } from '../content/home.mjs';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
@@ -21,6 +21,7 @@ const content = loadContent(), { cfg, theme, types, targets, facets, levels, ite
 // 2. 색과 글꼴 변수 + CSS, JS. 내용이 바뀌면 폴더 이름도 바뀌어 방문자에게 옛 파일이 남지 않습니다.
 const vars = [
   ...Object.keys(theme.light).map(k => `--${k}:light-dark(${theme.light[k]},${theme.dark[k]})`),
+  ...Object.entries(theme.sizes).map(([k, v]) => `--size-${k}:${v}`),
   ...Object.entries(theme.fixed).map(([k, v]) => `--${k}:${v}`), `--disp:${theme.fonts.display}`, `--body:${theme.fonts.body}`].join(';');
 const css = `:root{color-scheme:light dark;${vars}}\n` + readdirSync('src/css').sort().map(f => readFileSync(`src/css/${f}`, 'utf8')).join('\n');
 const js = readdirSync('src/js').sort(), hash = createHash('sha256').update(css);
@@ -57,7 +58,8 @@ function articlePage(p) {
 <div class="headrow"><div><h1>${p.h1}</h1><p class="lead">${p.lead || t.line}</p>${t ? `<p>${t.thread}</p>` : ''}</div>${threadSvg(...(p.at || t.at))}</div></div></div>
 ${t ? '<div id="shared" hidden></div>' : ''}
 <div class="wrap body"><nav class="toc" aria-label="목차">${toc.map((h, i) => `<a href="#s${i + 1}">${h}</a>`).join('')}</nav>
-<div class="text">${t ? `<p class="sum">${t.summary}</p>` : ''}${text}</div></div></article>
+<div class="text"><details class="toc-m"><summary>이 글의 차례</summary>${toc.map((h, i) => `<a href="#s${i + 1}">${h}</a>`).join('')}</details>
+${t ? paras(t.summary, '', 'sum') : ''}${text}</div></div></article>
 <section class="cta"><div class="wrap"><h2>나와 그 사람 사이는 어떤 모양일까</h2><p>연인, 친구, 가족 중 한 사람을 떠올리며 ${items.length}문항에 답해 보세요.</p><a class="go" href="index.html">${cfg.keyword} 하러 가기</a></div></section>`,
   { end: t ? `<script type="module" src="${asset}/js/shared.js"></script>` : '' });
 }

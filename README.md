@@ -24,7 +24,7 @@ npm run images  공유 이미지 다시 만들기 (색이나 제목을 바꿨을
 | 떠올릴 대상(연인, 친구 등) | `content/targets.json` |
 | 첫 화면 글, 자주 묻는 질문 | `content/home.mjs` |
 | 글 페이지 | `content/pages/*.html` |
-| 색, 글꼴 | `theme.json` |
+| 색, 글꼴, 글자 크기 | `theme.json` |
 | 크기, 간격, 배치 | `src/css/` (역할별로 나뉘어 있고 번호 순서대로 합쳐집니다) |
 | 유형 기준점, 경계 폭 | `src/js/score.js` |
 | 주소, 이름, 검색엔진 확인 코드 | `site.config.json` |

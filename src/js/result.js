@@ -4,7 +4,7 @@ import { score, levelOf } from './score.js';
 import { results } from './store.js';
 import { threadSvg } from './thread.js';
 import { saveCard } from './card.js';
-import { eyes, loop, plan, letter } from './parts.js';
+import { paras, eyes, loop, plan, letter } from './parts.js';
 
 const { types, targets, items, facets, levels, refs } = DATA;
 const pct = n => ((n - 1) / 6 * 100).toFixed(1);
@@ -46,8 +46,11 @@ const facetBlock = (r, dim, title) => `<div class="facets"><h3>${title}</h3>${Ob
 function shape(r) {
   const of = d => Object.keys(facets).filter(k => facets[k].dim === d).sort((x, y) => r.facets[y] - r.facets[x]);
   const [a, v] = [of('a'), of('v')], flat = l => r.facets[l[0]] - r.facets[l[2]] < .5;
-  const say = (name, l) => flat(l) ? `${name}의 세 갈래는 서로 비슷해요.` : `${name}에서는 <b>${facets[l[0]].name}</b> 점수가 가장 높고 <b>${facets[l[2]].name}</b> 점수가 가장 낮아요.`;
-  return (flat(a) && flat(v) ? '불안과 회피 모두 세 갈래의 점수가 고르게 나왔어요. 어느 한 갈래가 두드러지기보다 전체가 함께 움직이는 모양이에요.' : `${say('불안', a)} ${say('회피', v)}`);
+  const top = l => `<b>${facets[l[0]].name}</b>`;
+  if (flat(a) && flat(v)) return '불안과 회피 모두 세 갈래의 점수가 고르게 나왔어요.';
+  if (flat(a)) return `불안의 세 갈래는 서로 비슷하고, 회피에서는 ${top(v)} 점수가 가장 높아요.`;
+  if (flat(v)) return `불안에서는 ${top(a)} 점수가 가장 높고, 회피의 세 갈래는 서로 비슷해요.`;
+  return `불안에서는 ${top(a)}, 회피에서는 ${top(v)} 점수가 가장 높아요.`;
 }
 
 const tips = top => top.length
@@ -58,7 +61,7 @@ const fold = (title, hint, body) => `<details><summary><span><h3>${title}</h3><s
 
 const view = (who, r, t) => `
 <div class="rhead"><div class="wrap"><div>
-  <p class="who">${targets[who].of} 떠올린 나는</p><h2 id="rt" tabindex="-1">${t.name}</h2><p class="lead">${t.line}</p><p>${t.summary}</p>
+  <p class="who">${targets[who].of} 떠올린 나는</p><h2 id="rt" tabindex="-1">${t.name}</h2><p class="lead">${t.line}</p>${paras(t.summary)}
   ${r.near.length ? `<p class="note">경계에 있어요. 점수가 기준점 가까이에 있어서 ${r.near.map(k => `<a href="${types[k].file}">${types[k].name}</a>`).join(', ')}의 모습도 함께 있을 수 있어요. 이름보다 아래 점수를 봐 주세요.</p>` : ''}
   ${r.shaky ? '<p class="note">서로 맞지 않는 답이 꽤 있었어요. 급하게 골랐다면 결과를 가볍게 보고, 여유 있을 때 다시 해 보세요.</p>' : ''}
 </div><figure>${threadSvg(r.a, r.v, '내 점수로 그린 실')}<figcaption class="small">${t.thread}</figcaption></figure></div></div>
@@ -73,7 +76,7 @@ const view = (who, r, t) => `
     <div class="two up">${facetBlock(r, 'a', '불안의 세 갈래')}${facetBlock(r, 'v', '회피의 세 갈래')}</div></section>
   <section class="folds"><h2>더 알고 싶은 것만 펼쳐 보세요</h2>
     ${fold('마음이 흘러가는 순서', '서운한 일이 생겼을 때 자주 보이는 다섯 단계', `<p class="intro">연구에서 말하는 경향을 일상 장면으로 풀어 쓴 예시라, 모든 칸이 나와 같지 않아도 돼요. 가장 익숙한 칸 하나가 바꿔 보기 좋은 자리예요.</p>${loop(t)}${eyes(t, cite)}`)}
-    ${fold('강점과 다툴 때의 모습', '내가 가진 강점, 다툴 때, 나를 진정시키는 것', `<h4>내가 가진 강점</h4><ul class="do">${t.strengths.map(x => `<li>${x}</li>`).join('')}</ul><h4>다툴 때</h4><p>${t.conflict}${cite(t.conflictRefs)}</p><h4>진정할 때</h4><p>${t.calms}${cite(t.calmsRefs)}</p>`)}
+    ${fold('강점과 다툴 때의 모습', '내가 가진 강점, 다툴 때, 나를 진정시키는 것', `<h4>내가 가진 강점</h4><ul class="do">${t.strengths.map(x => `<li>${x}</li>`).join('')}</ul><h4>다툴 때</h4>${paras(t.conflict, cite(t.conflictRefs))}<h4>진정할 때</h4>${paras(t.calms, cite(t.calmsRefs))}`)}
     ${fold('유난히 크게 답한 문항', r.top.length ? `${r.top.length}개 문항과 해 볼 만한 것` : '크게 기운 답이 없었어요', tips(r.top))}
     ${fold('4주 동안 해 볼 연습', '한 주에 하나씩, 작은 것부터', `<p class="intro">못 한 주가 있으면 그 주를 한 번 더 하면 돼요.</p>${plan(t, cite)}`)}
     ${fold('상대에게 건네는 말', '직접 설명하기 어려울 때 고쳐서 보낼 글', `${letter(t)}<button class="go alt" id="copy" type="button">글 복사하기</button><p class="small" id="copied" role="status"></p>`)}

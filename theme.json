@@ -4,12 +4,19 @@
     "display": "\"Gowun Batang\", \"Noto Serif KR\", serif",
     "body": "\"Noto Sans KR\", \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif"
   },
+  "sizes": {
+    "s": "0.9375rem",
+    "m": "1.0625rem",
+    "l": "1.25rem",
+    "xl": "clamp(1.375rem, 1.2rem + 0.8vw, 1.5625rem)",
+    "xxl": "clamp(2.1rem, 1.6rem + 2.2vw, 3rem)"
+  },
   "light": {
     "paper": "#fcfdfc",
     "band": "#dbe6e2",
     "tint": "#edf3f1",
     "ink": "#263533",
-    "soft": "#566865",
+    "soft": "#4b5d5a",
     "line": "#cbd8d4",
     "edge": "#7d9691",
     "anxiety": "#a56c34",

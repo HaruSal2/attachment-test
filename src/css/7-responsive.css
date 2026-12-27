@@ -2,8 +2,13 @@
 @media(max-width:820px){.hero .wrap,.two,.rhead .wrap,.headrow,.body{grid-template-columns:minmax(0,1fr)}
 .hero .pic{margin:0 -4px;order:-1}
 .toc{display:none}
+.toc-m{display:block;border:0;background:var(--tint);border-radius:14px;padding:0 18px;margin-bottom:28px}
+.toc-m a{display:block;padding:9px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.toc-m[open]{padding-bottom:8px}
 .body{padding-block:36px 56px}
-.top nav{gap:0 16px;width:100%;overflow-x:auto;flex-wrap:nowrap}
+/* 오른쪽 끝을 흐리게 해서 메뉴가 더 있다는 걸 알린다 */
+.top nav{gap:0 16px;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-right:44px;mask-image:linear-gradient(to right,#000 calc(100% - 52px),#0000)}
+.top nav a{font-size:var(--size-s)}
 .top nav a{flex:none}
 .top .wrap{padding-block:6px 4px}
 .quiz h2{min-height:4.8em}
@@ -11,7 +16,7 @@
 .hint{margin-top:30px}}
 @media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}
 .grid a{padding:14px 22px 24px}
-h1{font-size:2.1rem}}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(hover:none){.keys{display:none}}
 #resume{display:block;margin-top:6px}
@@ -21,5 +26,11 @@ h1{font-size:2.1rem}}
 }
 @media(max-width:560px){.eyes{grid-template-columns:1fr}
 .text .flow li{grid-template-columns:1fr;gap:2px}
-.plan li{grid-template-columns:1fr;gap:4px}
+.plan li{grid-template-columns:auto 1fr;gap:0 12px}
+.plan li>div{display:contents}
+.plan li h3{align-self:center}
+.plan li p{grid-column:1/-1}
+}
+@media(max-width:560px){.scale{margin-top:26px}
+.papers dl div{grid-template-columns:4.6em 1fr;gap:8px}
 }

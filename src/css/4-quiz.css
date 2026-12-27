@@ -5,7 +5,7 @@
 #stitch line{stroke-width:5;stroke-linecap:round;stroke:var(--ink);stroke-opacity:.17;vector-effect:non-scaling-stroke}
 #stitch .on{stroke:var(--anxiety);stroke-opacity:1}
 .who{margin:0 0 10px;font-weight:500}
-.quiz h2{font-size:clamp(1.4rem,3.4vw,1.85rem);line-height:1.6;min-height:4.8em;outline:0}
+.quiz h2{font-size:var(--size-xl);line-height:1.6;min-height:4.8em;outline:0}
 .scale{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;align-items:center;margin-top:12px}
 .scale button{width:clamp(38px,10.5vw,72px);aspect-ratio:1;border-radius:50%;border:2px solid var(--edge);background:var(--paper);padding:0;cursor:pointer;position:relative;display:grid;place-items:center}
 .scale button:nth-child(4){scale:.74}
@@ -16,5 +16,5 @@
 @media(hover:hover){.scale:not(.still) button:hover{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}}
 .scale [aria-pressed=true]{--ink:var(--mehole);background:var(--me);border-color:var(--anxiety)}
 .ends{display:flex;justify-content:space-between;margin-top:14px;font-weight:500}
-.hint{margin-top:44px;font-size:.95rem;color:var(--soft)}
+.hint{margin-top:44px;font-size:var(--size-s);color:var(--soft)}
 #scene{margin:0 0 6px;color:var(--soft);min-height:3.6em}

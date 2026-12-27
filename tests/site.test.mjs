@@ -58,3 +58,12 @@ test('글자색과 바탕색의 대비가 4.5 이상이다', () => {
   }
   assert.ok(ratio(t.fixed.deep, t.fixed.note) >= 4.5);
 });
+test('글자 크기는 theme.json의 다섯 단계만 쓴다', () => {
+  for (const f of readdirSync(join(root, 'src/css'))) assert.doesNotMatch(rd(join(root, 'src/css', f), 'utf8'), /font(?:-size)?:[^;}]*\d(?:px|rem)/, `${f}: var(--size-s · m · l · xl · xxl)를 써 주세요`);
+});
+test('글 한 문단이 너무 길지 않다', () => {
+  for (const [f, s] of pages) for (const [, p] of s.replace(/<section class="refs">[\s\S]*?<\/section>/, '').matchAll(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/g)) {
+    const t = p.replace(/<sup>.*?<\/sup>/g, '').replace(/<[^>]+>/g, '');
+    if (f !== 'evidence.html') assert.ok(t.length <= 130, `${f}: ${t.length}자 "${t.slice(0, 30)}…" 문단을 나눠 주세요`);
+  }
+});
